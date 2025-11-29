@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TitanPlus 360 Virtual Tour</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#3b82f6',secondary:'#10b981'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Inter', sans-serif;
+overflow-x: hidden;
+}
+.hotspot {
+animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0% {
+transform: scale(0.95);
+box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+}
+70% {
+transform: scale(1);
+box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+}
+100% {
+transform: scale(0.95);
+box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+}
+}
+.zone-thumbnail:hover {
+transform: translateY(-2px);
+}
+.panorama-container {
+background-image: url('https://readdy.ai/api/search-image?query=modern%20gym%20interior%20with%20various%20exercise%20equipment%2C%20weight%20training%20area%2C%20cardio%20machines%2C%20and%20functional%20fitness%20space%2C%20high-resolution%20360-degree%20panoramic%20view%2C%20bright%20and%20clean%20environment%2C%20motivational%20atmosphere%2C%20professional%20lighting%2C%20wide%20angle%20lens&width=1200&height=800&seq=1&orientation=landscape');
+background-size: cover;
+background-position: center;
+}
+.tooltip {
+visibility: hidden;
+opacity: 0;
+transition: opacity 0.3s;
+}
+.hotspot:hover .tooltip {
+visibility: visible;
+opacity: 1;
+}
+.info-card {
+display: none;
+transform: translateY(20px);
+opacity: 0;
+transition: all 0.3s ease;
+}
+.info-card.active {
+display: block;
+transform: translateY(0);
+opacity: 1;
+}
+input[type="range"]::-webkit-slider-thumb {
+appearance: none;
+width: 18px;
+height: 18px;
+background: #3b82f6;
+border-radius: 50%;
+cursor: pointer;
+}
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<header class="bg-white shadow-sm">
+<div class="container mx-auto px-4 py-4 flex items-center justify-between">
+<div class="flex items-center">
+<h1 class="text-2xl font-['Pacifico'] text-primary mr-2">TitanPlus 360</h1>
+<span class="text-gray-400 mx-2">|</span>
+<h2 class="text-xl font-semibold text-gray-800">360° Virtual Tour</h2>
+</div>
+<div class="flex items-center space-x-4">
+<button class="flex items-center text-gray-600 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center mr-1">
+<i class="ri-information-line"></i>
+</div>
+<span>Help</span>
+</button>
+<button class="flex items-center text-gray-600 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center mr-1">
+<i class="ri-share-line"></i>
+</div>
+<span>Share</span>
+</button>
+<button class="bg-primary text-white px-4 py-2 !rounded-button flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-1">
+<i class="ri-calendar-line"></i>
+</div>
+<span class="whitespace-nowrap">Book a Tour</span>
+</button>
+</div>
+</div>
+</header>
+
+<div class="flex flex-col lg:flex-row gap-6">
+<!-- Left sidebar with zone navigation -->
+<div class="lg:w-64 bg-white rounded shadow-sm p-4">
+<h3 class="font-semibold text-gray-800 mb-4">Explore Zones</h3>
+<div class="space-y-3">
+<div class="zone-thumbnail bg-primary bg-opacity-10 p-3 rounded cursor-pointer transition-all border-l-4 border-primary">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center bg-primary bg-opacity-20 rounded-full mr-3">
+<i class="ri-run-line text-primary"></i>
+</div>
+<div>
+<h4 class="font-medium text-gray-800">Cardio Area</h4>
+<p class="text-xs text-gray-500">Treadmills, Bikes, Ellipticals</p>
+</div>
+</div>
+</div>
+<div class="zone-thumbnail p-3 rounded cursor-pointer transition-all hover:bg-gray-50">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+<i class="ri-boxing-line text-gray-600"></i>
+</div>
+<div>
+<a href="./weight.html"><h4 class="font-medium text-gray-800">Weight Training</h4>
+    <p class="text-xs text-gray-500">Free Weights, Machines</p></a>
+</div>
+</div>
+</div>
+<div class="zone-thumbnail p-3 rounded cursor-pointer transition-all hover:bg-gray-50">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+<i class="ri-basketball-line text-gray-600"></i>
+</div>
+<div>
+<a href="./fuczone.html"><h4 class="font-medium text-gray-800">Functional Zone</h4>
+    <p class="text-xs text-gray-500">Kettlebells, TRX, Boxes</p></a>
+</div>
+</div>
+</div>
+<div class="zone-thumbnail p-3 rounded cursor-pointer transition-all hover:bg-gray-50">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+<i class="ri-group-line text-gray-600"></i>
+</div>
+<div>
+<a href="./group.html"><h4 class="font-medium text-gray-800">Group Studios</h4>
+    <p class="text-xs text-gray-500">Yoga, Pilates, HIIT</p></a>
+</div>
+</div>
+</div>
+<div class="zone-thumbnail p-3 rounded cursor-pointer transition-all hover:bg-gray-50">
+<div class="flex items-center">
+<div class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+<i class="ri-water-flash-line text-gray-600"></i>
+</div>
+<div>
+<a href="./recovery.html"><h4 class="font-medium text-gray-800">Recovery Area</h4>
+    <p class="text-xs text-gray-500">Sauna, Stretching Zone</p></a>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-gray-100">
+<h3 class="font-semibold text-gray-800 mb-4">Virtual Guide</h3>
+<div class="bg-gray-50 rounded p-3">
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary rounded-full mr-3 flex-shrink-0">
+<i class="ri-user-smile-line text-white"></i>
+</div>
+<div>
+<h4 class="font-medium text-gray-800 text-sm">Alex</h4>
+<p class="text-xs text-gray-600 mt-1">Welcome to the Cardio Area! Click on the highlighted equipment to learn more or ask me any questions.</p>
+</div>
+</div>
+<div class="mt-3 flex">
+<button class="text-xs bg-white border border-gray-200 rounded px-3 py-1 mr-2 hover:border-primary transition-colors">
+How do I use the equipment?
+</button>
+<button class="text-xs bg-white border border-gray-200 rounded px-3 py-1 hover:border-primary transition-colors">
+Show me the best cardio workout
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Main panoramic viewer -->
+<div class="flex-1">
+<div class="relative">
+<!-- Panorama container -->
+<div class="panorama-container h-[600px] w-full rounded shadow-sm relative overflow-hidden">
+<!-- Navigation compass -->
+<div class="absolute top-4 right-4 bg-white bg-opacity-80 rounded-full p-2 shadow-sm">
+<div class="w-10 h-10 flex items-center justify-center">
+<i class="ri-compass-3-line text-primary text-2xl"></i>
+</div>
+</div>
+<!-- Current location indicator -->
+<div class="absolute top-4 left-4 bg-white bg-opacity-80 rounded px-3 py-1 shadow-sm flex items-center">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-map-pin-line text-primary"></i>
+</div>
+<span class="text-sm font-medium">Cardio Area</span>
+</div>
+<!-- Hotspots -->
+<div class="absolute top-[30%] left-[25%] hotspot">
+<div class="w-8 h-8 bg-primary bg-opacity-50 rounded-full flex items-center justify-center cursor-pointer relative">
+<div class="w-4 h-4 bg-primary rounded-full"></div>
+<div class="tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-white px-3 py-1 rounded shadow-md text-sm whitespace-nowrap">
+Treadmill Pro X5
+</div>
+</div>
+</div>
+<div class="absolute top-[40%] left-[55%] hotspot">
+<div class="w-8 h-8 bg-primary bg-opacity-50 rounded-full flex items-center justify-center cursor-pointer relative">
+<div class="w-4 h-4 bg-primary rounded-full"></div>
+<div class="tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-white px-3 py-1 rounded shadow-md text-sm whitespace-nowrap">
+Elliptical Trainer E7
+</div>
+</div>
+</div>
+<div class="absolute top-[60%] left-[70%] hotspot">
+<div class="w-8 h-8 bg-primary bg-opacity-50 rounded-full flex items-center justify-center cursor-pointer relative">
+<div class="w-4 h-4 bg-primary rounded-full"></div>
+<div class="tooltip absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-white px-3 py-1 rounded shadow-md text-sm whitespace-nowrap">
+Stationary Bike B3
+</div>
+</div>
+</div>
+<!-- Info card (shown when hotspot is clicked) -->
+<div class="absolute bottom-24 left-1/2 transform -translate-x-1/2 info-card active bg-white rounded-lg shadow-lg p-4 w-[400px] max-w-full">
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-semibold text-gray-800">Treadmill Pro X5</h3>
+<button class="text-gray-400 hover:text-gray-600">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-close-line"></i>
+</div>
+</button>
+</div>
+<div class="flex mb-4">
+<div class="w-1/2 pr-2">
+<img src="https://readdy.ai/api/search-image?query=modern%20gym%20treadmill%20with%20digital%20display%2C%20professional%20fitness%20equipment%2C%20clean%20design%2C%20high-resolution%20product%20photo%20on%20white%20background%2C%20detailed%20view%20of%20console%20and%20running%20surface&width=200&height=150&seq=2&orientation=landscape" alt="Treadmill" class="w-full h-auto rounded object-cover object-top">
+</div>
+<div class="w-1/2 pl-2 text-sm text-gray-600">
+<p>Our premium treadmill with 15% incline capability, shock absorption technology, and integrated heart rate monitoring.</p>
+<div class="mt-2 flex items-center text-primary text-xs">
+<div class="w-4 h-4 flex items-center justify-center mr-1">
+<i class="ri-play-circle-line"></i>
+</div>
+<span>Watch demo video</span>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-100 pt-3">
+<h4 class="font-medium text-gray-700 text-sm mb-2">Trainer Tips</h4>
+<div class="flex items-start">
+<div class="w-8 h-8 flex items-center justify-center bg-primary rounded-full mr-2 flex-shrink-0">
+<i class="ri-user-smile-line text-white"></i>
+</div>
+<p class="text-xs text-gray-600">For beginners, start with a 5-minute warm-up at 3.0 mph, then alternate between 1-minute intervals at 4.0 mph and 5.0 mph for 20 minutes. Cool down for 5 minutes at 2.5 mph.</p>
+</div>
+</div>
+</div>
+<!-- Navigation controls -->
+<div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white bg-opacity-90 rounded-full shadow-sm px-4 py-2 flex items-center space-x-4">
+<button class="text-gray-600 hover:text-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-arrow-left-line"></i>
+</div>
+</button>
+<button class="text-gray-600 hover:text-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-subtract-line"></i>
+</div>
+</button>
+<div class="w-32 px-2">
+<input type="range" min="1" max="100" value="50" class="w-full h-1 bg-gray-200 rounded-full appearance-none outline-none">
+</div>
+<button class="text-gray-600 hover:text-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-add-line"></i>
+</div>
+</button>
+<button class="text-gray-600 hover:text-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-arrow-right-line"></i>
+</div>
+</button>
+<div class="h-6 border-r border-gray-300 mx-1"></div>
+<button class="text-gray-600 hover:text-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-refresh-line"></i>
+</div>
+</button>
+<button class="text-gray-600 hover:text-primary transition-colors">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-fullscreen-line"></i>
+</div>
+</button>
+</div>
+</div>
+<!-- Bottom info bar -->
+<div class="mt-4 bg-white rounded shadow-sm p-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between">
+<div>
+<h3 class="font-semibold text-gray-800">TitanPlus 360 Cardio Area</h3>
+<p class="text-sm text-gray-600 mt-1">Our state-of-the-art cardio section features 25+ machines with integrated entertainment systems and performance tracking.</p>
+</div>
+<div class="mt-4 md:mt-0 flex space-x-3">
+<button class="bg-white border border-gray-200 text-gray-700 px-4 py-2 !rounded-button flex items-center hover:border-primary transition-colors whitespace-nowrap">
+<div class="w-5 h-5 flex items-center justify-center mr-1">
+<i class="ri-download-line"></i>
+</div>
+<span>Download Map</span>
+</button>
+<button class="bg-primary text-white px-4 py-2 !rounded-button flex items-center whitespace-nowrap">
+<div class="w-5 h-5 flex items-center justify-center mr-1">
+<i class="ri-calendar-line"></i>
+</div>
+<span>Book a Visit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional features section -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white rounded shadow-sm p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-10 rounded-full mb-4">
+<i class="ri-video-line text-primary text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-800 mb-2">Virtual Classes Preview</h3>
+<p class="text-sm text-gray-600 mb-4">Get a sneak peek of our group fitness studios and preview upcoming classes with our virtual tour.</p>
+<button class="text-primary text-sm font-medium flex items-center">
+</button>
+</div>
+<div class="bg-white rounded shadow-sm p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-10 rounded-full mb-4">
+<i class="ri-calendar-check-line text-primary text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-800 mb-2">Equipment Availability</h3>
+<p class="text-sm text-gray-600 mb-4">Check real-time equipment availability and plan your workout efficiently with our live occupancy tracker.</p>
+
+</button>
+</div>
+<div class="bg-white rounded shadow-sm p-6">
+<div class="w-12 h-12 flex items-center justify-center bg-primary bg-opacity-10 rounded-full mb-4">
+<i class="ri-questionnaire-line text-primary text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-800 mb-2">Personalized Tour</h3>
+<p class="text-sm text-gray-600 mb-4">Schedule a personalized virtual tour with one of our fitness consultants to get tailored recommendations.</p>
+</button>
+</div>
+</div>
+<!-- Testimonials section -->
+<div class="mt-8 bg-white rounded shadow-sm p-6">
+<h3 class="font-semibold text-gray-800 text-xl mb-6">What Our Members Say</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="border border-gray-100 rounded p-4">
+<div class="flex items-center mb-3">
+<div class="text-primary">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<p class="text-gray-600 text-sm mb-4">"The virtual tour helped me get familiar with the gym before my first visit. I felt confident knowing where everything was located and how to use the equipment."</p>
+<div class="flex items-center">
+<div class="w-10 h-10 bg-gray-200 rounded-full mr-3 flex-shrink-0"></div>
+<div>
+<h4 class="font-medium text-gray-800 text-sm">Emily Richardson</h4>
+<p class="text-xs text-gray-500">Member since 2024</p>
+</div>
+</div>
+</div>
+<div class="border border-gray-100 rounded p-4">
+<div class="flex items-center mb-3">
+<div class="text-primary">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<p class="text-gray-600 text-sm mb-4">"As someone who gets anxious in new environments, being able to virtually explore the gym beforehand made a huge difference. The interactive hotspots were especially helpful!"</p>
+<div class="flex items-center">
+<div class="w-10 h-10 bg-gray-200 rounded-full mr-3 flex-shrink-0"></div>
+<div>
+<h4 class="font-medium text-gray-800 text-sm">Marcus Johnson</h4>
+<p class="text-xs text-gray-500">Member since 2023</p>
+</div>
+</div>
+</div>
+<div class="border border-gray-100 rounded p-4">
+<div class="flex items-center mb-3">
+<div class="text-primary">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-half-fill"></i>
+</div>
+</div>
+<p class="text-gray-600 text-sm mb-4">"The virtual trainer tips were incredibly valuable. I learned proper form and technique before even stepping foot in the gym. This feature alone is worth it!"</p>
+<div class="flex items-center">
+<div class="w-10 h-10 bg-gray-200 rounded-full mr-3 flex-shrink-0"></div>
+<div>
+<h4 class="font-medium text-gray-800 text-sm">Sophia Williams</h4>
+<p class="text-xs text-gray-500">Member since 2025</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Call to action -->
+<div class="mt-12 bg-primary bg-opacity-5 py-12">
+<div class="container mx-auto px-4 text-center">
+<h2 class="text-2xl font-semibold text-gray-800 mb-3">Ready to Experience TitanPlus 360 in Person?</h2>
+<p class="text-gray-600 max-w-2xl mx-auto mb-6">Join us for a complimentary fitness consultation and guided tour of our state-of-the-art facility. Our expert staff will help you discover the perfect fitness solution for your goals.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<a href="./index.html#membership" class="block hover:text-primary transition-colors"><button class="bg-white border border-gray-200 text-gray-700 px-6 py-3 !rounded-button font-medium hover:border-primary transition-colors whitespace-nowrap">
+    View Membership Options
+    </button></a>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-gray-800 text-gray-300 py-12">
+<div class="container mx-auto px-4">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<h1 class="text-2xl font-['Pacifico'] text-white mb-4">TitanPlus 360</h1>
+<p class="text-sm text-gray-400 mb-4">Experience the future of fitness with TitanPlus 360. Our state-of-the-art facilities and expert trainers are ready to help you achieve your fitness goals.</p>
+<div class="flex space-x-3">
+<a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition-colors">
+<i class="ri-facebook-fill text-white"></i>
+</a>
+<a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition-colors">
+<i class="ri-instagram-line text-white"></i>
+</a>
+<a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition-colors">
+<i class="ri-twitter-x-line text-white"></i>
+</a>
+<a href="#" class="w-8 h-8 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition-colors">
+<i class="ri-youtube-line text-white"></i>
+</a>
+</div>
+</div>
+<div>
+<h3 class="font-semibold text-white mb-4">Quick Links</h3>
+<ul class="space-y-2 text-sm">
+<li><a href="#" class="hover:text-primary transition-colors">Home</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">About Us</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Facilities</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Classes</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Membership</a></li>
+<li><a href="#" class="hover:text-primary transition-colors">Contact</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-semibold text-white mb-4">Hours</h3>
+<ul class="space-y-2 text-sm">
+<li class="flex justify-between">
+<span>Monday - Friday</span>
+<span>5:00 AM - 11:00 PM</span>
+</li>
+<li class="flex justify-between">
+<span>Saturday</span>
+<span>6:00 AM - 10:00 PM</span>
+</li>
+<li class="flex justify-between">
+<span>Sunday</span>
+<span>7:00 AM - 9:00 PM</span>
+</li>
+</ul>
+<div class="mt-4 pt-4 border-t border-gray-700">
+<h4 class="font-medium text-white mb-2">Holiday Hours</h4>
+<p class="text-sm text-gray-400">Hours may vary on holidays. Please check our website or call for current hours.</p>
+</div>
+</div>
+<div>
+<h3 class="font-semibold text-white mb-4">Contact Us</h3>
+<ul class="space-y-3 text-sm">
+<li class="flex items-start">
+<div class="w-5 h-5 flex items-center justify-center mr-2 mt-0.5">
+<i class="ri-map-pin-line"></i>
+</div>
+<span>123 Fitness Avenue, New York, NY 10001</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-phone-line"></i>
+</div>
+<span>(555) 123-4567</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center mr-2">
+<i class="ri-mail-line"></i>
+</div>
+<span>info@titanplus360.com</span>
+</li>
+</ul>
+<div class="mt-4 pt-4 border-t border-gray-700">
+<h4 class="font-medium text-white mb-2">Subscribe to Our Newsletter</h4>
+<div class="flex mt-2">
+<input type="email" placeholder="Your email" class="bg-gray-700 border-none text-sm rounded-l px-3 py-2 w-full focus:outline-none focus:ring-1 focus:ring-primary">
+<button class="bg-primary text-white px-3 py-2 !rounded-r-button whitespace-nowrap">
+Subscribe
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center">
+<p class="text-sm text-gray-400">© 2025 TitanPlus 360. All rights reserved.</p>
+<div class="mt-4 md:mt-0 flex flex-wrap gap-4 text-sm">
+<a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+<a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+<a href="#" class="hover:text-primary transition-colors">Cookie Policy</a>
+<a href="#" class="hover:text-primary transition-colors">Accessibility</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+// Simple interaction for hotspots
+document.querySelectorAll('.hotspot').forEach(hotspot => {
+hotspot.addEventListener('click', function() {
+const infoCard = document.querySelector('.info-card');
+if (infoCard.classList.contains('active')) {
+infoCard.classList.remove('active');
+setTimeout(() => {
+infoCard.classList.add('active');
+}, 100);
+} else {
+infoCard.classList.add('active');
+}
+});
+});
+// Close info card
+document.querySelector('.info-card button').addEventListener('click', function() {
+document.querySelector('.info-card').classList.remove('active');
+});
+// Zone thumbnails interaction
+document.querySelectorAll('.zone-thumbnail').forEach(thumbnail => {
+thumbnail.addEventListener('click', function() {
+document.querySelectorAll('.zone-thumbnail').forEach(item => {
+item.classList.remove('bg-primary', 'bg-opacity-10', 'border-l-4', 'border-primary');
+});
+this.classList.add('bg-primary', 'bg-opacity-10', 'border-l-4', 'border-primary');
+});
+});
+</script>
+</body>
+</html>

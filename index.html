@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TitanPlus 360 - International Premium Gym</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00',secondary:'#1A1A1A'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Montserrat', sans-serif;
+}
+.hero-section {
+background-image: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.4) 100%), url('https://public.readdy.ai/ai/img_res/3e63a66d436ea3f96708a2f5b7c548cf.jpg');
+background-size: cover;
+background-position: center;
+}
+.trainer-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.program-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.membership-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.countdown-timer {
+background: linear-gradient(135deg, #FF6B00 0%, #FF9D45 100%);
+}
+.features-section {
+background-image: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%), url('https://public.readdy.ai/ai/img_res/7131907e2e15d66d8ceb4fa1755f67e7.jpg');
+background-size: cover;
+background-position: center;
+}
+input:focus, textarea:focus {
+outline: none;
+border-color: #FF6B00;
+}
+</style>
+</head>
+<body class="bg-white">
+<!-- Header Section -->
+<header class="bg-secondary text-white fixed w-full z-50">
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+    <div class="flex items-center">
+      <a href="#" class="text-3xl font-['Pacifico'] text-primary">TitanPlus 360</a>
+    </div>
+    
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex space-x-8">
+      <a href="#" class="text-white hover:text-primary transition-colors">Home</a>
+      <a href="#programs" class="text-white hover:text-primary transition-colors">Programs</a>
+      <a href="#membership" class="text-white hover:text-primary transition-colors">Membership</a>
+      <a href="#trainers" class="text-white hover:text-primary transition-colors">Trainers</a>
+      <a href="#contact" class="text-white hover:text-primary transition-colors">Contact</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+      <div class="relative">
+        <button class="flex items-center text-white hover:text-primary">
+          <span>EN</span>
+          <div class="w-5 h-5 flex items-center justify-center ml-1">
+            <i class="ri-arrow-down-s-line"></i>
+          </div>
+        </button>
+      </div>
+      <a href="./index.html#contact"><button class="bg-primary text-white px-6 py-2 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">Join Now</button></a>
+
+      <!-- Hamburger Icon -->
+      <button id="menu-toggle" class="md:hidden w-10 h-10 flex items-center justify-center text-white">
+        <i class="ri-menu-line text-xl"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden hidden flex-col bg-secondary text-white px-4 pt-2 pb-4 space-y-2">
+    <a href="#" class="block hover:text-primary transition-colors">Home</a>
+    <a href="#programs" class="block hover:text-primary transition-colors">Programs</a>
+    <a href="#membership" class="block hover:text-primary transition-colors">Membership</a>
+    <a href="#trainers" class="block hover:text-primary transition-colors">Trainers</a>
+    <a href="#contact" class="block hover:text-primary transition-colors">Contact</a>
+  </div>
+</header>
+
+<!-- JavaScript for Toggle -->
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+
+<!-- Hero Section -->
+<section class="hero-section min-h-screen flex items-center pt-20">
+<div class="container mx-auto px-4 py-20 w-full">
+<div class="max-w-2xl">
+<h1 class="text-5xl md:text-6xl font-bold text-white leading-tight mb-6">Transform Your Life at TitanPlus 360</h1>
+<p class="text-xl text-gray-200 mb-8">Experience world-class fitness facilities with expert trainers dedicated to helping you achieve your fitness goals. Join our international community of fitness enthusiasts.</p>
+<div class="flex flex-wrap gap-4">
+<a href="./index.html#membership"><button id="getStartedBtn" class="bg-primary text-white px-8 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all text-lg whitespace-nowrap">Get Started Today</button></a>
+<a href="./virtual.html"><button id="takeTourBtn" class="bg-white text-secondary px-8 py-3 !rounded-button font-semibold hover:bg-gray-100 transition-all text-lg whitespace-nowrap">Take a Tour</button></a>
+</div>
+<!-- Get Started Modal -->
+<div id="getStartedModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden">
+<div class="bg-primary px-6 py-4 flex justify-between items-center">
+<h3 class="text-xl font-bold text-white">Start Your Fitness Journey</h3>
+<button id="closeGetStartedModal" class="text-white hover:text-gray-200">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-close-line text-xl"></i>
+</div>
+</button>
+</div>
+<div class="p-6">
+<p class="text-gray-600 mb-6">Fill out this quick form to get started with your fitness journey. Our team will contact you to schedule your first session.</p>
+<form id="getStartedForm">
+<div class="mb-4">
+<label for="gsName" class="block text-gray-700 mb-2">Full Name</label>
+<input type="text" id="gsName" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your name" required>
+</div>
+<div class="mb-4">
+<label for="gsEmail" class="block text-gray-700 mb-2">Email Address</label>
+<input type="email" id="gsEmail" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your email" required>
+</div>
+<div class="mb-4">
+<label for="gsPhone" class="block text-gray-700 mb-2">Phone Number</label>
+<input type="tel" id="gsPhone" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your phone number" required>
+</div>
+<div class="mb-6">
+<label for="gsGoals" class="block text-gray-700 mb-2">Fitness Goals</label>
+<select id="gsGoals" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary pr-8" required>
+<option value="">Select your primary goal</option>
+<option value="weight-loss">Weight Loss</option>
+<option value="muscle-gain">Muscle Gain</option>
+<option value="strength">Strength Training</option>
+<option value="endurance">Endurance</option>
+<option value="flexibility">Flexibility & Mobility</option>
+<option value="general">General Fitness</option>
+</select>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button type="submit" class="bg-primary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap flex-1">Submit</button>
+<button type="button" id="cancelGetStartedBtn" class="bg-gray-200 text-gray-800 px-6 py-3 !rounded-button font-semibold hover:bg-gray-300 transition-all whitespace-nowrap flex-1">Cancel</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Take a Tour Modal -->
+<div id="takeTourModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg shadow-xl w-full max-w-5xl mx-4 overflow-hidden">
+<div class="bg-secondary px-6 py-4 flex justify-between items-center">
+<h3 class="text-xl font-bold text-white">Virtual Tour of TitanPlus 360</h3>
+<button id="closeTourModal" class="text-white hover:text-gray-200">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-close-line text-xl"></i>
+</div>
+</button>
+</div>
+<div class="p-6">
+<!-- Tour Navigation Tabs -->
+<div class="flex border-b border-gray-200 mb-6">
+<button id="facilityTabBtn" class="px-6 py-3 border-b-2 border-primary text-primary font-semibold">Facility Images</button>
+<button id="videoTabBtn" class="px-6 py-3 border-b-2 border-transparent text-gray-500 font-semibold hover:text-gray-700">Video Tour</button>
+<button id="scheduleTabBtn" class="px-6 py-3 border-b-2 border-transparent text-gray-500 font-semibold hover:text-gray-700">Schedule Tour</button>
+</div>
+<!-- Facility Images Tab Content -->
+<div id="facilityTabContent" class="block">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+<div>
+<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+<img src="https://public.readdy.ai/ai/img_res/02a41fed37256a90d35d917262c50ceb.jpg" alt="Gym Tour" class="w-full h-full object-cover">
+</div>
+<h4 class="text-lg font-bold mb-2">Main Training Area</h4>
+<p class="text-gray-600">Our spacious main training area features state-of-the-art equipment for all your fitness needs.</p>
+</div>
+<div>
+<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+<img src="https://public.readdy.ai/ai/img_res/a40783cf2be9063e74d215c54fa011ba.jpg" alt="Locker Rooms" class="w-full h-full object-cover">
+</div>
+<h4 class="text-lg font-bold mb-2">Premium Locker Rooms</h4>
+<p class="text-gray-600">Enjoy our luxury locker rooms with premium amenities and spa-like atmosphere.</p>
+</div>
+<div>
+<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+<img src="https://public.readdy.ai/ai/img_res/1722590d13e5a9369456c4c7adf47cdb.jpg" alt="Cardio Area" class="w-full h-full object-cover">
+</div>
+<h4 class="text-lg font-bold mb-2">Cardio Zone</h4>
+<p class="text-gray-600">Our dedicated cardio zone features the latest equipment with integrated entertainment systems.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+<div>
+<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+<img src="https://public.readdy.ai/ai/img_res/08f294443af6e7049cc4c6c632f1750e.jpg" alt="Yoga Studio" class="w-full h-full object-cover">
+</div>
+<h4 class="text-lg font-bold mb-2">Yoga Studio</h4>
+<p class="text-gray-600">A serene environment for yoga and mindfulness practices with professional instructors.</p>
+</div>
+<div>
+<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+<img src="https://public.readdy.ai/ai/img_res/031cd2ef0d2047be393fbe3412d2636d.jpg" alt="Functional Training" class="w-full h-full object-cover">
+</div>
+<h4 class="text-lg font-bold mb-2">Functional Training</h4>
+<p class="text-gray-600">Dedicated space for functional training with specialized equipment for high-intensity workouts.</p>
+</div>
+<div>
+<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+<img src="https://public.readdy.ai/ai/img_res/878601f8fc0deca6b6e87ebcbb70c5b2.jpg" alt="Nutrition Bar" class="w-full h-full object-cover">
+</div>
+<h4 class="text-lg font-bold mb-2">Nutrition Bar</h4>
+<p class="text-gray-600">Refuel with healthy options at our nutrition bar offering protein shakes and healthy snacks.</p>
+</div>
+</div>
+<div class="text-center">
+<button id="viewMoreImagesBtn" class="bg-secondary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">View More Images</button>
+</div>
+</div>
+<!-- Video Tour Tab Content -->
+<div id="videoTabContent" class="hidden">
+<div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-6">
+<div class="w-full h-full flex items-center justify-center bg-gray-800">
+<div class="text-center p-8">
+<div class="w-20 h-20 bg-primary bg-opacity-90 rounded-full mx-auto flex items-center justify-center mb-4">
+<div class="w-10 h-10 flex items-center justify-center">
+<i class="ri-play-fill text-white text-3xl"></i>
+</div>
+</div>
+<h4 class="text-white text-xl font-bold mb-2">Gym Tour Video</h4>
+<p class="text-gray-300">Experience our premium facilities through this comprehensive video tour</p>
+</div>
+</div>
+</div>
+<div class="text-center">
+<p class="text-gray-600 mb-4">Get a complete walkthrough of our state-of-the-art facilities with our video tour.</p>
+<button id="watchFullVideoBtn" class="bg-primary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">Watch Full Video</button>
+</div>
+</div>
+<!-- Schedule Tour Tab Content -->
+<div id="scheduleTabContent" class="hidden">
+<h4 class="text-xl font-bold mb-6">Schedule Your In-Person Tour</h4>
+<p class="text-gray-600 mb-6">Select a date and time that works for you, and one of our staff members will give you a personalized tour of our facilities.</p>
+<form id="tourForm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div>
+<label for="tourName" class="block text-gray-700 mb-2">Full Name</label>
+<input type="text" id="tourName" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your name" required>
+</div>
+<div>
+<label for="tourEmail" class="block text-gray-700 mb-2">Email Address</label>
+<input type="email" id="tourEmail" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your email" required>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div>
+<label for="tourPhone" class="block text-gray-700 mb-2">Phone Number</label>
+<input type="tel" id="tourPhone" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your phone number" required>
+</div>
+<div>
+<label for="tourDate" class="block text-gray-700 mb-2">Preferred Date</label>
+<input type="date" id="tourDate" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" min="2025-04-11" required>
+</div>
+</div>
+<div class="mb-6">
+<label for="tourTime" class="block text-gray-700 mb-2">Preferred Time</label>
+<select id="tourTime" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary pr-8" required>
+<option value="">Select a time slot</option>
+<optgroup label="Morning">
+<option value="09:00">9:00 AM</option>
+<option value="10:00">10:00 AM</option>
+<option value="11:00">11:00 AM</option>
+</optgroup>
+<optgroup label="Afternoon">
+<option value="13:00">1:00 PM</option>
+<option value="14:00">2:00 PM</option>
+<option value="15:00">3:00 PM</option>
+<option value="16:00">4:00 PM</option>
+</optgroup>
+<optgroup label="Evening">
+<option value="17:00">5:00 PM</option>
+<option value="18:00">6:00 PM</option>
+<option value="19:00">7:00 PM</option>
+</optgroup>
+</select>
+</div>
+<div class="mb-6">
+<label for="tourInterests" class="block text-gray-700 mb-2">Areas of Interest</label>
+<select id="tourInterests" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary pr-8" multiple size="3">
+<option value="weight">Weight Training</option>
+<option value="cardio">Cardio Equipment</option>
+<option value="classes">Group Classes</option>
+<option value="personal">Personal Training</option>
+<option value="amenities">Amenities & Facilities</option>
+</select>
+<p class="text-sm text-gray-500 mt-1">Hold Ctrl/Cmd to select multiple options</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button type="submit" class="bg-primary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap flex-1">Schedule Tour</button>
+<button type="button" id="cancelScheduleBtn" class="bg-gray-200 text-gray-800 px-6 py-3 !rounded-button font-semibold hover:bg-gray-300 transition-all whitespace-nowrap flex-1">Cancel</button>
+</div>
+</form>
+</div>
+<!-- Available Time Slots Modal -->
+<div id="timeSlotModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-xl font-bold">Available Time Slots</h3>
+<button id="closeTimeSlotModal" class="text-gray-500 hover:text-gray-700">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-close-line text-xl"></i>
+</div>
+</button>
+</div>
+<p class="text-gray-600 mb-4">Select an available time slot for your tour on <span id="selectedDateDisplay" class="font-semibold">April 15, 2025</span>:</p>
+<div class="grid grid-cols-2 gap-3 mb-6" id="timeSlotGrid">
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded font-medium">9:00 AM</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded font-medium">10:00 AM</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded font-medium">11:00 AM</button>
+<button class="bg-primary bg-opacity-10 text-primary py-2 px-4 rounded font-medium border border-primary">1:00 PM</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded font-medium">2:00 PM</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded font-medium">3:00 PM</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded font-medium">5:00 PM</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-4 rounded font-medium">6:00 PM</button>
+</div>
+<div class="flex justify-end">
+<button id="confirmTimeSlotBtn" class="bg-primary text-white px-6 py-2 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">Confirm Selection</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+// Get Started Modal Functionality
+const getStartedBtn = document.getElementById('getStartedBtn');
+const getStartedModal = document.getElementById('getStartedModal');
+const closeGetStartedModal = document.getElementById('closeGetStartedModal');
+const cancelGetStartedBtn = document.getElementById('cancelGetStartedBtn');
+const getStartedForm = document.getElementById('getStartedForm');
+function openGetStartedModal() {
+getStartedModal.classList.remove('hidden');
+document.body.style.overflow = 'hidden';
+}
+function closeGetStartedModal() {
+getStartedModal.classList.add('hidden');
+document.body.style.overflow = '';
+}
+getStartedBtn.addEventListener('click', openGetStartedModal);
+closeGetStartedModal.addEventListener('click', closeGetStartedModal);
+cancelGetStartedBtn.addEventListener('click', closeGetStartedModal);
+// Close modal when clicking outside the modal content
+getStartedModal.addEventListener('click', function(e) {
+if (e.target === getStartedModal) {
+closeGetStartedModal();
+}
+});
+getStartedForm.addEventListener('submit', function(e) {
+e.preventDefault();
+// Create success message
+const formContainer = getStartedForm.parentElement;
+formContainer.innerHTML = `
+<div class="text-center py-6">
+<div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-4">
+<i class="ri-check-line text-3xl"></i>
+</div>
+<h3 class="text-xl font-bold mb-2">Registration Successful!</h3>
+<p class="text-gray-600 mb-6">Thank you for your interest in TitanPlus 360. Our team will contact you within 24 hours to get you started on your fitness journey.</p>
+<button id="successCloseBtn" class="bg-primary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">Close</button>
+</div>
+`;
+// Add event listener to the new close button
+document.getElementById('successCloseBtn').addEventListener('click', closeGetStartedModal);
+});
+// Take a Tour Modal Functionality
+document.addEventListener('DOMContentLoaded', function() {
+const takeTourBtn = document.getElementById('takeTourBtn');
+const takeTourModal = document.getElementById('takeTourModal');
+const closeTourModal = document.getElementById('closeTourModal');
+const facilityTabBtn = document.getElementById('facilityTabBtn');
+const videoTabBtn = document.getElementById('videoTabBtn');
+const scheduleTabBtn = document.getElementById('scheduleTabBtn');
+const facilityTabContent = document.getElementById('facilityTabContent');
+const videoTabContent = document.getElementById('videoTabContent');
+const scheduleTabContent = document.getElementById('scheduleTabContent');
+const viewMoreImagesBtn = document.getElementById('viewMoreImagesBtn');
+const watchFullVideoBtn = document.getElementById('watchFullVideoBtn');
+const tourForm = document.getElementById('tourForm');
+const cancelScheduleBtn = document.getElementById('cancelScheduleBtn');
+const timeSlotModal = document.getElementById('timeSlotModal');
+const closeTimeSlotModal = document.getElementById('closeTimeSlotModal');
+const confirmTimeSlotBtn = document.getElementById('confirmTimeSlotBtn');
+const tourDate = document.getElementById('tourDate');
+const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+const timeSlotGrid = document.getElementById('timeSlotGrid');
+function openTourModal() {
+  takeTourModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  // Default to facility tab
+  showTab('facility');
+}
+function closeTourModal() {
+  takeTourModal.classList.add('hidden');
+  document.body.style.overflow = '';
+  // Reset form if needed
+  if (tourForm) tourForm.reset();
+}
+function showTab(tabName) {
+  // Hide all tabs
+  facilityTabContent.classList.add('hidden');
+  videoTabContent.classList.add('hidden');
+  scheduleTabContent.classList.add('hidden');
+  
+  // Remove active state from all tab buttons
+  facilityTabBtn.classList.remove('border-primary', 'text-primary');
+  facilityTabBtn.classList.add('border-transparent', 'text-gray-500');
+  videoTabBtn.classList.remove('border-primary', 'text-primary');
+  videoTabBtn.classList.add('border-transparent', 'text-gray-500');
+  scheduleTabBtn.classList.remove('border-primary', 'text-primary');
+  scheduleTabBtn.classList.add('border-transparent', 'text-gray-500');
+  
+  // Show selected tab and activate button
+  if (tabName === 'facility') {
+    facilityTabContent.classList.remove('hidden');
+    facilityTabBtn.classList.remove('border-transparent', 'text-gray-500');
+    facilityTabBtn.classList.add('border-primary', 'text-primary');
+  } else if (tabName === 'video') {
+    videoTabContent.classList.remove('hidden');
+    videoTabBtn.classList.remove('border-transparent', 'text-gray-500');
+    videoTabBtn.classList.add('border-primary', 'text-primary');
+  } else if (tabName === 'schedule') {
+    scheduleTabContent.classList.remove('hidden');
+    scheduleTabBtn.classList.remove('border-transparent', 'text-gray-500');
+    scheduleTabBtn.classList.add('border-primary', 'text-primary');
+  }
+}
+function openTimeSlotModal() {
+  // Format the selected date for display
+  const selectedDate = new Date(tourDate.value);
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  selectedDateDisplay.textContent = selectedDate.toLocaleDateString('en-US', options);
+  // Show the time slot modal
+  timeSlotModal.classList.remove('hidden');
+}
+function closeTimeSlotModal() {
+  timeSlotModal.classList.add('hidden');
+}
+// Event listeners for tab switching
+if (facilityTabBtn) facilityTabBtn.addEventListener('click', () => showTab('facility'));
+if (videoTabBtn) videoTabBtn.addEventListener('click', () => showTab('video'));
+if (scheduleTabBtn) scheduleTabBtn.addEventListener('click', () => showTab('schedule'));
+// Open and close modal
+if (takeTourBtn) takeTourBtn.addEventListener('click', openTourModal);
+if (closeTourModal) closeTourModal.addEventListener('click', closeTourModal);
+// Close modal when clicking outside the modal content
+if (takeTourModal) {
+  takeTourModal.addEventListener('click', function(e) {
+    if (e.target === takeTourModal) {
+      closeTourModal();
+    }
+  });
+}
+// View more images button
+if (viewMoreImagesBtn) {
+  viewMoreImagesBtn.addEventListener('click', function() {
+    // Add more images to the grid
+    const facilityGrid = facilityTabContent.querySelector('.grid:first-child');
+    // Create a new row of images
+    const newRow = document.createElement('div');
+    newRow.className = 'grid grid-cols-1 md:grid-cols-3 gap-6 mb-6';
+    newRow.innerHTML = `
+      <div>
+        <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+          <img src="https://readdy.ai/api/search-image?query=modern gym swimming pool, clean water, professional lighting, luxury design, premium fitness center&width=800&height=450&seq=20&orientation=landscape&removebg=false" alt="Swimming Pool" class="w-full h-full object-cover">
+        </div>
+        <h4 class="text-lg font-bold mb-2">Swimming Pool</h4>
+        <p class="text-gray-600">Our temperature-controlled swimming pool for aquatic workouts and relaxation.</p>
+      </div>
+      <div>
+        <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+          <img src="https://readdy.ai/api/search-image?query=modern gym sauna and spa area, wooden interior, relaxation space, premium fitness center, wellness zone&width=800&height=450&seq=21&orientation=landscape&removebg=false" alt="Sauna & Spa" class="w-full h-full object-cover">
+        </div>
+        <h4 class="text-lg font-bold mb-2">Sauna & Spa</h4>
+        <p class="text-gray-600">Relax and recover in our premium sauna and spa facilities after your workout.</p>
+      </div>
+      <div>
+        <div class="aspect-video bg-gray-100 rounded-lg overflow-hidden mb-4">
+          <img src="https://readdy.ai/api/search-image?query=modern gym reception area, professional staff, welcoming environment, premium fitness center, luxury interior&width=800&height=450&seq=22&orientation=landscape&removebg=false" alt="Reception Area" class="w-full h-full object-cover">
+        </div>
+        <h4 class="text-lg font-bold mb-2">Reception Area</h4>
+        <p class="text-gray-600">Our friendly staff is ready to assist you at our welcoming reception area.</p>
+      </div>
+    `;
+    // Insert before the "View More Images" button container
+    facilityTabContent.insertBefore(newRow, viewMoreImagesBtn.parentElement);
+    // Hide the "View More Images" button after clicking
+    viewMoreImagesBtn.parentElement.classList.add('hidden');
+  });
+}
+// Watch full video button
+if (watchFullVideoBtn) {
+  watchFullVideoBtn.addEventListener('click', function() {
+    // Replace the video placeholder with a message
+    const videoContainer = videoTabContent.querySelector('.aspect-video');
+    videoContainer.innerHTML = `
+      <div class="w-full h-full flex items-center justify-center bg-gray-800 p-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-4">
+            <i class="ri-check-line text-2xl"></i>
+          </div>
+          <h4 class="text-white text-xl font-bold mb-2">Video Request Sent</h4>
+          <p class="text-gray-300">We'll email you a link to watch the full video tour of our facilities.</p>
+        </div>
+      </div>
+    `;
+    // Disable the button
+    watchFullVideoBtn.disabled = true;
+    watchFullVideoBtn.classList.add('bg-gray-400');
+    watchFullVideoBtn.textContent = 'Request Sent';
+  });
+}
+// Date input change to show time slots
+if (tourDate) {
+  tourDate.addEventListener('change', function() {
+    if (this.value) {
+      // Show time slot selection modal when date is selected
+      openTimeSlotModal();
+    }
+  });
+}
+// Time slot selection
+if (timeSlotGrid) {
+  timeSlotGrid.addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON') {
+      // Remove selection from all buttons
+      const buttons = timeSlotGrid.querySelectorAll('button');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-primary', 'bg-opacity-10', 'text-primary', 'border', 'border-primary');
+        btn.classList.add('bg-gray-100', 'hover:bg-gray-200', 'text-gray-800');
+      });
+      // Add selection to clicked button
+      e.target.classList.remove('bg-gray-100', 'hover:bg-gray-200', 'text-gray-800');
+      e.target.classList.add('bg-primary', 'bg-opacity-10', 'text-primary', 'border', 'border-primary');
+    }
+  });
+}
+// Close time slot modal
+if (closeTimeSlotModal) closeTimeSlotModal.addEventListener('click', closeTimeSlotModal);
+// Confirm time slot selection
+if (confirmTimeSlotBtn) {
+  confirmTimeSlotBtn.addEventListener('click', function() {
+    // Find the selected time slot
+    const selectedSlot = timeSlotGrid.querySelector('.border-primary');
+    if (selectedSlot) {
+      // Set the time in the tour form
+      const tourTime = document.getElementById('tourTime');
+      const timeValue = selectedSlot.textContent.trim();
+      // Find and select the matching option
+      Array.from(tourTime.options).forEach(option => {
+        if (option.text.includes(timeValue)) {
+          option.selected = true;
+        }
+      });
+      closeTimeSlotModal();
+    }
+  });
+}
+// Cancel schedule button
+if (cancelScheduleBtn) {
+  cancelScheduleBtn.addEventListener('click', function() {
+    // Switch back to facility tab
+    showTab('facility');
+  });
+}
+// Tour form submission
+if (tourForm) {
+  tourForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    // Create success message
+    const modalContent = takeTourModal.querySelector('.p-6');
+    const originalContent = modalContent.innerHTML;
+    modalContent.innerHTML = `
+      <div class="text-center py-6">
+        <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-4">
+          <i class="ri-check-line text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Tour Scheduled!</h3>
+        <p class="text-gray-600 mb-6">Thank you for scheduling a tour with TitanPlus 360. Our team will confirm your appointment shortly. We look forward to showing you our premium facilities!</p>
+        <button id="tourSuccessCloseBtn" class="bg-primary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">Close</button>
+      </div>
+    `;
+    // Add event listener to the new close button
+    document.getElementById('tourSuccessCloseBtn').addEventListener('click', function() {
+      closeTourModal();
+      // Reset the modal content after closing
+      setTimeout(() => {
+        modalContent.innerHTML = originalContent;
+        // Reinitialize the tab functionality
+        const newFacilityTabBtn = document.getElementById('facilityTabBtn');
+        const newVideoTabBtn = document.getElementById('videoTabBtn');
+        const newScheduleTabBtn = document.getElementById('scheduleTabBtn');
+        if (newFacilityTabBtn) newFacilityTabBtn.addEventListener('click', () => showTab('facility'));
+        if (newVideoTabBtn) newVideoTabBtn.addEventListener('click', () => showTab('video'));
+        if (newScheduleTabBtn) newScheduleTabBtn.addEventListener('click', () => showTab('schedule'));
+      }, 300);
+    });
+  });
+}
+});
+</script>
+</div>
+</div>
+</section>
+<!-- Featured Programs Section -->
+<section id="programs" class="py-20 bg-gray-50">
+<div class="container mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">World-Class Training Programs</h2>
+<p class="text-gray-600 max-w-3xl mx-auto">Discover our comprehensive range of fitness programs designed for all levels, from beginners to advanced athletes. Our specialized zones ensure you get the most effective workout.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Program Card 1 -->
+<div class="program-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-64 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/26ca810f4ad9418122f51f61dab10a32.jpg" alt="Weight Training" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">Weight Training</h3>
+<p class="text-gray-600 mb-4">State-of-the-art equipment for strength building and muscle development with dedicated zones for different muscle groups.</p>
+</div>
+</div>
+<!-- Program Card 2 -->
+<div class="program-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-64 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/f2450486dca3861e5779862df627ecf5.jpg" alt="Cardio Area" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">Cardio Area</h3>
+<p class="text-gray-600 mb-4">Premium cardio machines including treadmills, ellipticals, and stair climbers with integrated entertainment systems.</p>
+</div>
+</div>
+<!-- Program Card 3 -->
+<div class="program-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-64 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/94bc2657404e94c89a4e3deca1948581.jpg" alt="CrossFit Zone" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">CrossFit Zone</h3>
+<p class="text-gray-600 mb-4">Dedicated space for functional training with kettlebells, battle ropes, and specialized equipment for high-intensity workouts.</p>
+</div>
+</div>
+<!-- Program Card 4 -->
+<div class="program-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-64 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/2b1e624bf802886a684b21bcf26c54a9.jpg" alt="Yoga Studio" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">Yoga Studio</h3>
+<p class="text-gray-600 mb-4">Serene environment for yoga and mindfulness practices with professional instructors and classes for all experience levels.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Professional Trainers Section -->
+<section id="trainers" class="py-20 bg-white">
+<div class="container mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Meet Our Expert Trainers</h2>
+<p class="text-gray-600 max-w-3xl mx-auto">Our team of certified fitness professionals is dedicated to helping you achieve your goals. With years of experience and specialized knowledge, they'll guide you every step of the way.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Trainer Card 1 -->
+<div class="trainer-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-80 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/5dae0b3f4d34c08e642b95e5e9d8542d.jpg" alt="Michael Anderson" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-1">Michael Anderson</h3>
+<p class="text-primary font-medium mb-2">Strength & Conditioning</p>
+<p class="text-gray-600 mb-3">10+ years experience</p>
+<div class="flex space-x-2">
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">NASM</span>
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">IFBB Pro</span>
+</div>
+</div>
+</div>
+<!-- Trainer Card 2 -->
+<div class="trainer-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-80 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/1532a410d44cba93c2459fd8d1e669b7.jpg" alt="Sophia Martinez" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-1">Sophia Martinez</h3>
+<p class="text-primary font-medium mb-2">Yoga & Pilates</p>
+<p class="text-gray-600 mb-3">8+ years experience</p>
+<div class="flex space-x-2">
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">RYT-500</span>
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">PMA</span>
+</div>
+</div>
+</div>
+<!-- Trainer Card 3 -->
+<div class="trainer-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-80 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/730bb1a33829a70507c768c0990619c8.jpg" alt="James Wilson" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-1">James Wilson</h3>
+<p class="text-primary font-medium mb-2">CrossFit & HIIT</p>
+<p class="text-gray-600 mb-3">12+ years experience</p>
+<div class="flex space-x-2">
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">CrossFit L3</span>
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">ACE</span>
+</div>
+</div>
+</div>
+<!-- Trainer Card 4 -->
+<div class="trainer-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="h-80 overflow-hidden">
+<img src="https://public.readdy.ai/ai/img_res/cbcc7351068f09bd36752ac1f6b40061.jpg" alt="Emma Johnson" class="w-full h-full object-cover object-top">
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-1">Emma Johnson</h3>
+<p class="text-primary font-medium mb-2">Nutrition & Weight Loss</p>
+<p class="text-gray-600 mb-3">7+ years experience</p>
+<div class="flex space-x-2">
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">ISSA</span>
+<span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">PN L2</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Special Offers Banner -->
+<section class="py-16 bg-secondary">
+<div class="container mx-auto px-4">
+<div class="bg-gradient-to-r from-primary to-orange-400 rounded-xl overflow-hidden">
+<div class="flex flex-col md:flex-row items-center">
+<div class="md:w-3/5 p-8 md:p-12">
+<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Limited Time Special Offers</h2>
+<p class="text-white text-lg mb-6">Take advantage of our exclusive promotions and save on your fitness journey. Don't miss these incredible deals!</p>
+<div class="space-y-4 mb-8">
+<div class="flex items-start">
+<div class="w-8 h-8 flex items-center justify-center bg-white rounded-full text-primary mr-3 flex-shrink-0 mt-1">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-white"><span class="font-bold">Spring Special:</span> 25% off all annual memberships until April 30th</p>
+</div>
+<div class="flex items-start">
+<div class="w-8 h-8 flex items-center justify-center bg-white rounded-full text-primary mr-3 flex-shrink-0 mt-1">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-white"><span class="font-bold">Couple's Discount:</span> Join with a partner and save 30% on both memberships</p>
+</div>
+<div class="flex items-start">
+<div class="w-8 h-8 flex items-center justify-center bg-white rounded-full text-primary mr-3 flex-shrink-0 mt-1">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-white"><span class="font-bold">Corporate Wellness:</span> Special rates for company groups of 5+ employees</p>
+</div>
+</div>
+<div class="countdown-timer p-4 rounded-lg text-white mb-8">
+<p class="font-medium mb-2">These offers expire in:</p>
+<div class="flex space-x-4">
+<div class="text-center">
+<div class="text-3xl font-bold">21</div>
+<div class="text-sm">Days</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold">08</div>
+<div class="text-sm">Hours</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold">45</div>
+<div class="text-sm">Minutes</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold">30</div>
+<div class="text-sm">Seconds</div>
+</div>
+</div>
+</div>
+<a href="./index.html#contact"><button id="claimOfferBtn" class="bg-white text-primary px-8 py-3 !rounded-button font-semibold hover:bg-gray-100 transition-all text-lg whitespace-nowrap">Claim Offer Now</button></a>
+<!-- Claim Offer Modal -->
+<div id="claimOfferModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+<div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden">
+<div class="bg-primary px-6 py-4 flex justify-between items-center">
+<h3 class="text-xl font-bold text-white">Claim Your Special Offer</h3>
+<button id="closeOfferModal" class="text-white hover:text-gray-200">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-close-line text-xl"></i>
+</div>
+</button>
+</div>
+<div class="p-6">
+<p class="text-gray-600 mb-6">Please fill out the form below to claim your special offer. Our team will contact you within 24 hours to confirm your details.</p>
+<form id="claimOfferForm">
+<div class="mb-4">
+<label for="offerType" class="block text-gray-700 mb-2">Select Offer</label>
+<select id="offerType" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary pr-8" required>
+<option value="">Select an offer</option>
+<option value="spring">Spring Special: 25% off annual memberships</option>
+<option value="couple">Couple's Discount: 30% off both memberships</option>
+<option value="corporate">Corporate Wellness: Special rates for 5+ employees</option>
+</select>
+</div>
+<div class="mb-4">
+<label for="offerName" class="block text-gray-700 mb-2">Full Name</label>
+<input type="text" id="offerName" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your name" required>
+</div>
+<div class="mb-4">
+<label for="offerEmail" class="block text-gray-700 mb-2">Email Address</label>
+<input type="email" id="offerEmail" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your email" required>
+</div>
+<div class="mb-6">
+<label for="offerPhone" class="block text-gray-700 mb-2">Phone Number</label>
+<input type="tel" id="offerPhone" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your phone number" required>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button type="submit" class="bg-primary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap flex-1">Submit Claim</button>
+<button type="button" id="cancelOfferBtn" class="bg-gray-200 text-gray-800 px-6 py-3 !rounded-button font-semibold hover:bg-gray-300 transition-all whitespace-nowrap flex-1">Cancel</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<script>
+// Claim Offer Modal Functionality
+const claimOfferBtn = document.getElementById('claimOfferBtn');
+const claimOfferModal = document.getElementById('claimOfferModal');
+const closeOfferModal = document.getElementById('closeOfferModal');
+const cancelOfferBtn = document.getElementById('cancelOfferBtn');
+const claimOfferForm = document.getElementById('claimOfferForm');
+function openOfferModal() {
+claimOfferModal.classList.remove('hidden');
+document.body.style.overflow = 'hidden';
+}
+function closeOfferModal() {
+claimOfferModal.classList.add('hidden');
+document.body.style.overflow = '';
+}
+claimOfferBtn.addEventListener('click', openOfferModal);
+closeOfferModal.addEventListener('click', closeOfferModal);
+cancelOfferBtn.addEventListener('click', closeOfferModal);
+// Close modal when clicking outside the modal content
+claimOfferModal.addEventListener('click', function(e) {
+if (e.target === claimOfferModal) {
+closeOfferModal();
+}
+});
+claimOfferForm.addEventListener('submit', function(e) {
+e.preventDefault();
+// Create success message
+const formContainer = claimOfferForm.parentElement;
+formContainer.innerHTML = `
+<div class="text-center py-6">
+<div class="w-16 h-16 bg-green-100 text-green-500 rounded-full mx-auto flex items-center justify-center mb-4">
+<i class="ri-check-line text-3xl"></i>
+</div>
+<h3 class="text-xl font-bold mb-2">Claim Submitted Successfully!</h3>
+<p class="text-gray-600 mb-6">Thank you for your interest. Our team will contact you within 24 hours to confirm your special offer.</p>
+<button id="successCloseBtn" class="bg-primary text-white px-6 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">Close</button>
+</div>
+`;
+// Add event listener to the new close button
+document.getElementById('successCloseBtn').addEventListener('click', closeOfferModal);
+});
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+if(this.getAttribute('href') === "#") {
+window.scrollTo({
+top: 0,
+behavior: 'smooth'
+});
+return;
+}
+const targetId = this.getAttribute('href');
+const targetElement = document.querySelector(targetId);
+if(targetElement) {
+const headerHeight = document.querySelector('header').offsetHeight;
+const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+window.scrollTo({
+top: targetPosition,
+behavior: 'smooth'
+});
+}
+});
+});
+</script>
+</div>
+<div class="md:w-2/5">
+<img src="https://public.readdy.ai/ai/img_res/fde084f479575c8a8e955e911b05c6be.jpg" alt="Special Offer" class="w-full h-full object-cover object-top">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Membership Plans Section -->
+<section id="membership" class="py-20 bg-gray-50">
+<div class="container mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Membership Plans</h2>
+<p class="text-gray-600 max-w-3xl mx-auto">Choose the perfect membership plan that fits your fitness goals and budget. All plans include access to our state-of-the-art facilities and expert guidance.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Basic Plan -->
+<div class="membership-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-2">Basic</h3>
+<div class="flex items-end mb-6">
+<span class="text-4xl font-bold">$49</span>
+<span class="text-gray-500 ml-1">/month</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Access to gym facilities</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Standard equipment usage</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Locker room access</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-gray-300 mr-3 flex-shrink-0">
+<i class="ri-close-line"></i>
+</div>
+<p class="text-gray-400">Personal training sessions</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-gray-300 mr-3 flex-shrink-0">
+<i class="ri-close-line"></i>
+</div>
+<p class="text-gray-400">Nutrition consultation</p>
+</div>
+</div>
+<a href="./index.html#contact"><button class="w-full bg-gray-100 text-secondary hover:bg-gray-200 px-6 py-3 !rounded-button font-semibold transition-all whitespace-nowrap">Join Now</button></a>
+</div>
+</div>
+<!-- Premium Plan -->
+<div class="membership-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300 transform scale-105 border-2 border-primary">
+<div class="bg-primary text-white text-center py-2">
+<span class="font-medium">Most Popular</span>
+</div>
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-2">Premium</h3>
+<div class="flex items-end mb-6">
+<span class="text-4xl font-bold">$89</span>
+<span class="text-gray-500 ml-1">/month</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Unlimited gym access</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">All equipment access</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">2 personal training sessions/month</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Group classes included</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-gray-300 mr-3 flex-shrink-0">
+<i class="ri-close-line"></i>
+</div>
+<p class="text-gray-400">Advanced nutrition planning</p>
+</div>
+</div>
+<a href="./index.html#contact"><button class="w-full bg-primary text-white hover:bg-opacity-90 px-6 py-3 !rounded-button font-semibold transition-all whitespace-nowrap">Join Now</button></a>
+</div>
+</div>
+<!-- Elite Plan -->
+<div class="membership-card bg-white rounded shadow-lg overflow-hidden transition-all duration-300">
+<div class="p-8">
+<h3 class="text-2xl font-bold mb-2">Elite</h3>
+<div class="flex items-end mb-6">
+<span class="text-4xl font-bold">$129</span>
+<span class="text-gray-500 ml-1">/month</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">24/7 gym access</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Premium equipment priority</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">4 personal training sessions/month</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Unlimited group classes</p>
+</div>
+<div class="flex items-start">
+<div class="w-6 h-6 flex items-center justify-center text-primary mr-3 flex-shrink-0">
+<i class="ri-check-line"></i>
+</div>
+<p class="text-gray-600">Personalized nutrition plan</p>
+</div>
+</div>
+<a href="./index.html#contact"><button class="w-full bg-gray-100 text-secondary hover:bg-gray-200 px-6 py-3 !rounded-button font-semibold transition-all whitespace-nowrap">Join Now</button></a>
+</div>
+</div>
+</div>
+<div class="mt-12 text-center">
+<p class="text-gray-600 mb-4">Looking for corporate or group rates? We offer special discounts!</p>
+</div>
+</div>
+</section>
+<!-- Gym Features Showcase -->
+<section class="features-section py-20 text-white">
+<div class="container mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">State-of-the-Art Facilities</h2>
+<p class="text-gray-200 max-w-3xl mx-auto">Experience fitness like never before with our premium equipment and specialized training zones designed for optimal results.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur-sm">
+<div class="w-16 h-16 flex items-center justify-center bg-primary rounded-full mb-6">
+<i class="ri-dumbbell-line text-2xl"></i>
+</div>
+<h3 class="text-xl font-bold mb-4">Premium Equipment</h3>
+<p class="text-gray-200 mb-4">Our gym features top-of-the-line equipment from leading brands like Technogym, Life Fitness, and Hammer Strength, ensuring you get the most effective workout.</p>
+<ul class="space-y-2">
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Latest cardio machines with entertainment</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Full range of free weights and machines</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Specialized functional training equipment</span>
+</li>
+</ul>
+</div>
+<div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur-sm">
+<div class="w-16 h-16 flex items-center justify-center bg-primary rounded-full mb-6">
+<i class="ri-user-star-line text-2xl"></i>
+</div>
+<h3 class="text-xl font-bold mb-4">Dedicated Training Areas</h3>
+<p class="text-gray-200 mb-4">Our spacious facility includes specialized zones for different training styles, ensuring you have the perfect environment for your workout.</p>
+<ul class="space-y-2">
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Separate areas for men and women</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Functional training zone</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Dedicated stretching and recovery areas</span>
+</li>
+</ul>
+</div>
+<div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur-sm">
+<div class="w-16 h-16 flex items-center justify-center bg-primary rounded-full mb-6">
+<i class="ri-service-line text-2xl"></i>
+</div>
+<h3 class="text-xl font-bold mb-4">Premium Amenities</h3>
+<p class="text-gray-200 mb-4">Enjoy a comfortable and luxurious fitness experience with our premium amenities designed for your convenience.</p>
+<ul class="space-y-2">
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Luxury locker rooms and shower facilities</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Towel service and premium toiletries</span>
+</li>
+<li class="flex items-center">
+<div class="w-5 h-5 flex items-center justify-center text-primary mr-2">
+<i class="ri-check-line"></i>
+</div>
+<span>Complimentary WiFi throughout the facility</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-16">
+<h3 class="text-2xl font-bold mb-6 text-center">Operating Hours</h3>
+<div class="max-w-3xl mx-auto bg-white bg-opacity-10 rounded-lg backdrop-blur-sm p-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<h4 class="font-bold mb-4 text-xl">Weekdays</h4>
+<ul class="space-y-3">
+<li class="flex justify-between">
+<span>Monday - Friday</span>
+<span class="font-semibold">5:00 AM - 11:00 PM</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4 text-xl">Weekends</h4>
+<ul class="space-y-3">
+<li class="flex justify-between">
+<span>Saturday</span>
+<span class="font-semibold">6:00 AM - 10:00 PM</span>
+</li>
+<li class="flex justify-between">
+<span>Sunday</span>
+<span class="font-semibold">7:00 AM - 9:00 PM</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white border-opacity-20">
+<p class="text-center">24/7 access available with Elite membership</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-20 bg-white">
+<div class="container mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Success Stories</h2>
+<p class="text-gray-600 max-w-3xl mx-auto">See the incredible transformations and hear from our members about their fitness journey with TitanPlus 360.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+<!-- Testimonial 1 -->
+<div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-2/5">
+<img src="https://public.readdy.ai/ai/img_res/ecaf3ad1e2826519a354d44b486b5f64.jpg" alt="David's Transformation" class="w-full h-full object-cover object-top">
+</div>
+<div class="md:w-3/5 p-6">
+<div class="flex mb-4">
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<h3 class="text-xl font-bold mb-2">David Thompson</h3>
+<p class="text-gray-500 mb-4">Lost 65 lbs in 8 months</p>
+<p class="text-gray-600 mb-4">"TitanPlus 360 completely changed my life. The trainers designed a personalized program that helped me lose 65 pounds and build muscle. The supportive community and world-class facilities made my fitness journey enjoyable and sustainable."</p>
+<div class="flex items-center">
+<span class="text-primary font-semibold mr-2">Results:</span>
+<span class="bg-primary bg-opacity-10 text-primary text-sm font-medium px-2.5 py-0.5 rounded">Weight Loss</span>
+<span class="bg-primary bg-opacity-10 text-primary text-sm font-medium px-2.5 py-0.5 rounded ml-2">Strength Gain</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-gray-50 rounded-lg overflow-hidden shadow-lg">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-2/5">
+<img src="https://public.readdy.ai/ai/img_res/62f7ab189a9c42a90c1fefd94765f11b.jpg" alt="Sarah's Transformation" class="w-full h-full object-cover object-top">
+</div>
+<div class="md:w-3/5 p-6">
+<div class="flex mb-4">
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+<div class="w-6 h-6 flex items-center justify-center text-yellow-400">
+<i class="ri-star-fill"></i>
+</div>
+</div>
+<h3 class="text-xl font-bold mb-2">Sarah Rodriguez</h3>
+<p class="text-gray-500 mb-4">Gained strength & confidence</p>
+<p class="text-gray-600 mb-4">"As a woman, I was intimidated by the gym environment, but TitanPlus 360's female trainers made me feel comfortable and empowered. Their women's programs helped me build strength and confidence I never thought possible."</p>
+<div class="flex items-center">
+<span class="text-primary font-semibold mr-2">Results:</span>
+<span class="bg-primary bg-opacity-10 text-primary text-sm font-medium px-2.5 py-0.5 rounded">Toning</span>
+<span class="bg-primary bg-opacity-10 text-primary text-sm font-medium px-2.5 py-0.5 rounded ml-2">Endurance</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center">
+<button class="bg-primary text-white px-8 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">View More Success Stories</button>
+</div>
+</div>
+</section>
+<!-- Contact & Location Section -->
+<section id="contact" class="py-20 bg-gray-50">
+<div class="container mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold mb-4">Contact & Location</h2>
+<p class="text-gray-600 max-w-3xl mx-auto">Have questions or ready to start your fitness journey? Get in touch with us or visit our facility.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div>
+<div class="bg-white p-8 rounded-lg shadow-lg">
+<h3 class="text-2xl font-bold mb-6">Send Us a Message</h3>
+<form>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div>
+<label for="name" class="block text-gray-700 mb-2">Full Name</label>
+<input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your name">
+</div>
+<div>
+<label for="email" class="block text-gray-700 mb-2">Email Address</label>
+<input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your email">
+</div>
+</div>
+<div class="mb-6">
+<label for="phone" class="block text-gray-700 mb-2">Phone Number</label>
+<input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your phone number">
+</div>
+<div class="mb-6">
+<label for="subject" class="block text-gray-700 mb-2">Subject</label>
+<select id="subject" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary pr-8">
+<option value="">Select a subject</option>
+<option value="membership">Membership Inquiry</option>
+<option value="training">Personal Training</option>
+<option value="corporate">Corporate Packages</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="mb-6">
+<label for="message" class="block text-gray-700 mb-2">Message</label>
+<textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded focus:border-primary" placeholder="Your message"></textarea>
+</div>
+<button type="submit" class="bg-primary text-white px-8 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">Send Message</button>
+</form>
+</div>
+</div>
+<div>
+<div class="bg-white p-8 rounded-lg shadow-lg mb-8">
+<h3 class="text-2xl font-bold mb-6">Find Us</h3>
+<div class="rounded-lg overflow-hidden h-64 mb-6">
+<img src="https://public.readdy.ai/gen_page/map_placeholder_1280x720.png" alt="Gym Location Map" class="w-full h-full object-cover">
+</div>
+<div class="space-y-4">
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-full text-primary mr-4 flex-shrink-0">
+<i class="ri-map-pin-line"></i>
+</div>
+<div>
+<h4 class="font-semibold mb-1">Address</h4>
+<p class="text-gray-600">123 Fitness Avenue, Downtown<br>New York, NY 10001</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-full text-primary mr-4 flex-shrink-0">
+<i class="ri-phone-line"></i>
+</div>
+<div>
+<h4 class="font-semibold mb-1">Phone</h4>
+<p class="text-gray-600">+1 (555) 123-4567</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-full text-primary mr-4 flex-shrink-0">
+<i class="ri-mail-line"></i>
+</div>
+<div>
+<h4 class="font-semibold mb-1">Email</h4>
+<p class="text-gray-600">info@titanplus360.com</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="w-10 h-10 flex items-center justify-center bg-primary bg-opacity-10 rounded-full text-primary mr-4 flex-shrink-0">
+<i class="ri-time-line"></i>
+</div>
+<div>
+<h4 class="font-semibold mb-1">Hours</h4>
+<p class="text-gray-600">Monday - Friday: 5:00 AM - 11:00 PM<br>Saturday: 6:00 AM - 10:00 PM<br>Sunday: 7:00 AM - 9:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-8 rounded-lg shadow-lg">
+<h3 class="text-2xl font-bold mb-6">Follow Us</h3>
+<div class="flex space-x-4">
+<a href="#" class="w-12 h-12 flex items-center justify-center bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-12 h-12 flex items-center justify-center bg-pink-600 text-white rounded-full hover:bg-pink-700 transition-colors">
+<i class="ri-instagram-fill"></i>
+</a>
+<a href="#" class="w-12 h-12 flex items-center justify-center bg-sky-500 text-white rounded-full hover:bg-sky-600 transition-colors">
+<i class="ri-twitter-x-fill"></i>
+</a>
+<a href="#" class="w-12 h-12 flex items-center justify-center bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors">
+<i class="ri-youtube-fill"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-secondary text-white pt-16 pb-8">
+<div class="container mx-auto px-4">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+<div>
+<a href="#" class="text-3xl font-['Pacifico'] text-primary mb-6 inline-block">TitanPlus 360</a>
+<p class="text-gray-400 mb-6">Your international premium fitness destination with state-of-the-art equipment and expert trainers to help you achieve your fitness goals.</p>
+<div class="flex space-x-4">
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-white bg-opacity-10 rounded-full hover:bg-opacity-20 transition-colors">
+<i class="ri-facebook-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-white bg-opacity-10 rounded-full hover:bg-opacity-20 transition-colors">
+<i class="ri-instagram-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-white bg-opacity-10 rounded-full hover:bg-opacity-20 transition-colors">
+<i class="ri-twitter-x-fill"></i>
+</a>
+<a href="#" class="w-10 h-10 flex items-center justify-center bg-white bg-opacity-10 rounded-full hover:bg-opacity-20 transition-colors">
+<i class="ri-youtube-fill"></i>
+</a>
+</div>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-6">Quick Links</h3>
+<ul class="space-y-3">
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+<li><a href="#programs" class="text-gray-400 hover:text-primary transition-colors">Programs</a></li>
+<li><a href="#membership" class="text-gray-400 hover:text-primary transition-colors">Membership</a></li>
+<li><a href="#trainers" class="text-gray-400 hover:text-primary transition-colors">Trainers</a></li>
+<li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-6">Services</h3>
+<ul class="space-y-3">
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Personal Training</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Group Classes</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Nutrition Coaching</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Corporate Wellness</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Fitness Assessment</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Online Coaching</a></li>
+</ul>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-6">Newsletter</h3>
+<p class="text-gray-400 mb-4">Subscribe to our newsletter for fitness tips, special offers, and updates.</p>
+<form class="mb-4">
+<div class="flex">
+<input type="email" placeholder="Your email address" class="px-4 py-3 rounded-l border-none w-full text-gray-800">
+<button type="submit" class="bg-primary text-white px-4 py-3 rounded-r hover:bg-opacity-90 transition-all whitespace-nowrap">Subscribe</button>
+</div>
+</form>
+<div class="flex items-center space-x-4">
+<div class="w-10 h-6 flex items-center justify-center">
+<i class="ri-visa-fill text-2xl"></i>
+</div>
+<div class="w-10 h-6 flex items-center justify-center">
+<i class="ri-mastercard-fill text-2xl"></i>
+</div>
+<div class="w-10 h-6 flex items-center justify-center">
+<i class="ri-paypal-fill text-2xl"></i>
+</div>
+<div class="w-10 h-6 flex items-center justify-center">
+<i class="ri-apple-fill text-2xl"></i>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-700 pt-8">
+<div class="flex flex-col md:flex-row justify-between items-center">
+<p class="text-gray-400 mb-4 md:mb-0">© 2025 TitanPlus 360. All rights reserved.</p>
+<div class="flex space-x-6">
+<a href="#" class="text-gray-400 hover:text-primary transition-colors">Privacy Policy</a>
+<a href="#" class="text-gray-400 hover:text-primary transition-colors">Terms of Service</a>
+<a href="#" class="text-gray-400 hover:text-primary transition-colors">Cookie Policy</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>
